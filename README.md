@@ -24,8 +24,8 @@ Only the two Danish price areas are used: DK1 (West Denmark) and DK2 (East Denma
 
 ## Progress
 
-- [x] Day 1: Setup, Databricks linked to GitHub
-- [x] Day 2: API ingestion to bronze tables
+- [x] step 1: Setup, Databricks linked to GitHub
+- [x] step 2: API ingestion to bronze tables
 
 
 ## Tools
