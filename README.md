@@ -19,14 +19,14 @@ Only the two Danish price areas are used: DK1 (West Denmark) and DK2 (East Denma
 
 - **Raw:** API responses saved unchanged as JSON files in a Unity Catalog volume
 - **Bronze:** raw data loaded into Delta tables, with the load time and source file added
-- **Silver:** cleaned data, duplicates removed, averaged to hourly *(in progress)*
+- **Silver:** cleaned data with proper timestamps, empty rows and duplicates removed (prices done, CO2 in progress). Averaging to hourly comes next*
 - **Gold:** business tables, such as the cheapest and greenest hours per day *(in progress)*
 
 ## Progress
 
 - [x] step 1: Setup, Databricks linked to GitHub
 - [x] step 2: API ingestion to bronze tables
-
+- [x] step 3: Silver layer for prices: text times turned into timestamps, empty rows and duplicates removed, saved as `silver_prices` (CO2 next)
 
 ## Tools
 
@@ -36,3 +36,4 @@ Databricks Free Edition, PySpark, Delta Lake, Unity Catalog, GitHub
 
 - `00_explore_api`: first look at the API data
 - `01_ingest_bronze`: downloads 90 days of data and loads the bronze tables
+- `02_transform_silver`: cleans `bronze_prices` and saves it as the Delta table `silver_prices`
